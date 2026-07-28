@@ -1,5 +1,5 @@
-
-
+import os
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 class Config(object):
     DEBUG = False
     TESTING = False
@@ -26,8 +26,12 @@ class DevelopmentConfig(Config):
     # CELERY_BROKER_URL = "redis://localhost:6379/1"
     # CELERY_RESULT_BACKEND = "redis://localhost:6379/2"
     CACHE_TYPE = "RedisCache"
-    CACHE_REDIS_URL = "redis://localhost:6379/0"
+    CACHE_REDIS_URL = f"redis://{REDIS_HOST}:6379/0"
     CACHE_DEFAULT_TIMEOUT = 200
+    
+
+    CELERY_BROKER_URL = f"redis://{REDIS_HOST}:6379/0"
+    CELERY_RESULT_BACKEND = f"redis://{REDIS_HOST}:6379/0"
     # REDIS_URL = "redis://localhost:6379"
     # broker_URL = "redis://localhost:6379/0"
     # result_backend = "redis://localhost:6379/0"

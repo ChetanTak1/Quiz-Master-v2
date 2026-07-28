@@ -1,9 +1,13 @@
 from celery import Celery, Task
 from flask import Flask
 
+import os
+
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+
 class CeleryConfig:
-    broker_url = 'redis://localhost:6379/0'
-    result_backend = 'redis://localhost:6379/1'
+    broker_url = f"redis://{REDIS_HOST}:6379/0"
+    result_backend = f"redis://{REDIS_HOST}:6379/0"
     timezone = 'Asia/Kolkata'
 
     
