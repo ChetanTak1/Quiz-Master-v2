@@ -7,7 +7,7 @@ class Config(object):
 
 class DevelopmentConfig(Config):
     DEBUG = True
-    SQLALCHEMY_DATABASE_URI = 'sqlite:///mydatabase.sqlite3'
+    SQLALCHEMY_DATABASE_URI = 'postgresql://neondb_owner:npg_8DvcOd3ijfFz@ep-twilight-mountain-azcxxmkg-pooler.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
 
 
     #config for security
