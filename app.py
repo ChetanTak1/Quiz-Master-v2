@@ -38,12 +38,43 @@ def create_app():
 
 app = create_app()
 
+# with app.app_context():
+#     db.create_all()
+
+#     app.security.datastore.find_or_create_role(name="admin", description="Administrator")
+#     app.security.datastore.find_or_create_role(name="user", description="General user")
+#     db.session.commit()
+
+#     if not app.security.datastore.find_user(email="user@admin.com"):
+#         app.security.datastore.create_user(
+#             email="user@admin.com",
+#             username="admin01",
+#             password=generate_password_hash("1234"),
+#             roles=["admin"]
+#         )
+
+#     if not app.security.datastore.find_user(email="user@user.com"):
+#         app.security.datastore.create_user(
+#             email="user@user.com",
+#             username="admin01",
+#             password=generate_password_hash("1234"),
+#             roles=["user"]
+#         )
+    
+#     db.session.commit()
+
 with app.app_context():
     db.create_all()
 
-    app.security.datastore.find_or_create_role(name="admin", description="Administrator")
-    app.security.datastore.find_or_create_role(name="user", description="General user")
-    db.session.commit()
+    app.security.datastore.find_or_create_role(
+        name="admin",
+        description="Administrator"
+    )
+
+    app.security.datastore.find_or_create_role(
+        name="user",
+        description="General user"
+    )
 
     if not app.security.datastore.find_user(email="user@admin.com"):
         app.security.datastore.create_user(
@@ -56,13 +87,12 @@ with app.app_context():
     if not app.security.datastore.find_user(email="user@user.com"):
         app.security.datastore.create_user(
             email="user@user.com",
-            username="admin01",
+            username="user01",
             password=generate_password_hash("1234"),
             roles=["user"]
         )
-    
+
     db.session.commit()
-    
 
 celery_app=celery_init_app(app)
 
