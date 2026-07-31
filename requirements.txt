@@ -1,3 +1,4 @@
+setuptools>=75.0.0
 amqp==5.3.1
 aniso8601==10.0.0
 bcrypt==3.2.0
